@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ink &amp; Thread</title>
+<meta name="description" content="A choose-your-own visual novel, written as you play. Free, on your own computer or phone, with the AI you choose.">
+<meta property="og:title" content="Ink &amp; Thread">
+<meta property="og:description" content="A choose-your-own visual novel, written as you play.">
+<meta property="og:image" content="https://inkandthread.app/img/social-preview.png">
+<meta property="og:url" content="https://inkandthread.app/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Colours are the app's own (src/web/styles.css). */
+  :root {
+    color-scheme: light dark;
+    --desk: light-dark(#23382c, #101112);
+    --page: light-dark(#e2d0a2, #2b2b29);
+    --ink: light-dark(#25221a, #e8e4d8);
+    --muted: light-dark(#51493a, #b5b2a6);
+    --line: light-dark(#a99363, #55544e);
+    --accent: light-dark(#33552f, #c3c79f);
+    --on-accent: light-dark(#efe2bf, #16180f);
+    --soft: light-dark(#d4bf8b, #3a3a37);
+    --display: "Libre Caslon Display", "Hoefler Text", Georgia, serif;
+    --body: "Libre Caslon Text", "Hoefler Text", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--desk);
+    color: var(--ink);
+    font: 17px/1.6 var(--body);
+  }
+  main {
+    max-width: 980px;
+    margin: 24px auto;
+    padding: 40px 48px 56px;
+    background: var(--page);
+    border-radius: 4px;
+    box-shadow: 0 10px 40px rgb(0 0 0 / 0.35);
+  }
+  header { text-align: center; }
+  header img { width: 180px; height: auto; }
+  h1 { font: 400 clamp(2.4rem, 6vw, 3.6rem)/1.1 var(--display); margin: 8px 0 4px; }
+  h2 { font: 400 1.8rem/1.2 var(--display); margin: 48px 0 12px; text-align: center; }
+  .tagline { font-style: italic; color: var(--muted); font-size: 1.2rem; margin: 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 28px 0 8px; }
+  .button {
+    display: inline-block;
+    padding: 12px 22px;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .button.primary { background: var(--accent); color: var(--on-accent); }
+  .button:hover { filter: brightness(1.1); }
+  .button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .note { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 0; }
+  .shots { display: flex; gap: 16px; align-items: flex-end; justify-content: center; margin-top: 36px; }
+  .shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
+  .shots .desktop { flex: 0 1 75%; }
+  .shots .phone { flex: 0 1 21%; }
+  .intro { max-width: 680px; margin: 32px auto 0; text-align: center; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px 32px; margin: 0; padding: 0; list-style: none; }
+  .features h3 { font: 700 1rem/1.3 var(--body); margin: 0 0 4px; color: var(--accent); }
+  .features p { margin: 0; }
+  .wide { margin-top: 36px; }
+  .wide img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; }
+  a { color: var(--accent); }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 0.9rem; }
+  footer a { margin: 0 8px; }
+  @media (max-width: 640px) {
+    main { margin: 0; padding: 28px 16px 40px; border-radius: 0; }
+    .shots .phone { display: none; }
+    .shots .desktop { flex-basis: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="img/logo.svg" alt="">
+    <h1>Ink &amp; Thread</h1>
+    <p class="tagline">A choose-your-own visual novel, written as you play.</p>
+    <div class="actions">
+      <a class="button primary" href="https://github.com/brianh014/inkandthread/releases/latest">Download for Windows, macOS or Linux</a>
+      <a class="button" href="https://play.inkandthread.app">Play on your phone</a>
+    </div>
+    <p class="note">Free and open source. No account. Bring your own AI.</p>
+  </header>
+
+  <div class="shots">
+    <picture class="desktop">
+      <source srcset="img/story-picture-desktop-dark.jpg" media="(prefers-color-scheme: dark)">
+      <img src="img/story-picture-desktop-light.jpg" alt="A story under way: a scene picture drawn as the scene changes, with the Recap, Loose Ends and recent characters beside it, and three Choices" width="1920" height="1200">
+    </picture>
+    <picture class="phone">
+      <source srcset="img/story-picture-mobile-dark.jpg" media="(prefers-color-scheme: dark)">
+      <img src="img/story-picture-mobile-light.jpg" alt="The same story on a phone" width="780" height="1688">
+    </picture>
+  </div>
+
+  <p class="intro">Play it like a Telltale game or a choose-your-own-adventure book. You build a world and a character, then act and speak only as that character. An AI plays the Narrator: it plots in secret, voices everyone else and quietly decides whether what you try works, while an image AI draws the Cover, the portraits and each scene.</p>
+
+  <h2>A story, not a chat</h2>
+  <ul class="features">
+    <li><h3>The world keeps secrets</h3><p>Hidden Plot Threads wait in the world and answer what you do, so the story surprises you the way a written one does, and a choice you make stays made.</p></li>
+    <li><h3>Your character is yours</h3><p>The Narrator never speaks or acts for you. Type your move, or pick from three Choices.</p></li>
+    <li><h3>Things can go wrong</h3><p>When you try something risky, a hidden die decides, so a bold plan can fail and a long shot can come off.</p></li>
+    <li><h3>It remembers</h3><p>Who you've met, what you know, Loose Ends still open: kept in the Journal, so a long story stays straight.</p></li>
+    <li><h3>Drawn as you go</h3><p>A Cover, a portrait for each person and a picture whenever the scene changes, all in the Gallery to redraw or replace.</p></li>
+    <li><h3>Your AI, your stories</h3><p>No platform, subscription or content rules. Each story is a file on your own device. Run it all locally for privacy.</p></li>
+  </ul>
+
+  <div class="wide">
+    <picture>
+      <source srcset="img/gallery-desktop-dark.jpg" media="(prefers-color-scheme: dark)">
+      <img src="img/gallery-desktop-light.jpg" alt="The Gallery: a portrait of each character and every scene picture" width="1920" height="1200" loading="lazy">
+    </picture>
+  </div>
+
+  <h2>Get started</h2>
+  <p class="intro" style="margin-top:0">On a computer, <a href="https://github.com/brianh014/inkandthread/releases/latest">download the latest release</a> and follow the <a href="https://github.com/brianh014/inkandthread#quick-install">Quick Install</a>. On a phone, open <a href="https://play.inkandthread.app">play.inkandthread.app</a>: nothing to install, and it runs entirely on the phone. Then connect an AI in Settings, such as OpenRouter, NanoGPT or Google AI Studio's free key.</p>
+
+  <footer>
+    <a href="https://github.com/brianh014/inkandthread">GitHub</a>
+    <a href="https://discord.gg/d9MqaFGjEW">Discord</a>
+    <a href="https://ko-fi.com/brianh014">Ko-fi</a>
+    <a href="https://github.com/sponsors/brianh014">Sponsor</a>
+  </footer>
+</main>
+</body>
+</html>
