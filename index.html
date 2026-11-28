@@ -16,7 +16,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  /* Colours are the app's own (src/web/styles.css). */
+  /* The app's quill hand for its name, and its colours (src/web/styles.css). */
+  @font-face {
+    font-family: "Tangerine";
+    font-weight: 700;
+    src: url("fonts/tangerine-latin-700-normal.woff2") format("woff2");
+    font-display: swap;
+  }
   :root {
     color-scheme: light dark;
     --desk: light-dark(#23382c, #101112);
@@ -47,7 +53,8 @@
   }
   header { text-align: center; }
   header img { width: 180px; height: auto; }
-  h1 { font: 400 clamp(2.4rem, 6vw, 3.6rem)/1.1 var(--display); margin: 8px 0 4px; }
+  /* As the app's menu: the final d's swash hangs right, so the name moves left to look centred. */
+  h1 { font: 700 clamp(64px, 7.5vw, 108px)/1 "Tangerine", var(--display); margin: 8px 0 4px; translate: -0.2em; }
   h2 { font: 400 1.8rem/1.2 var(--display); margin: 48px 0 12px; text-align: center; }
   .tagline { font-style: italic; color: var(--muted); font-size: 1.2rem; margin: 0; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 28px 0 8px; }
