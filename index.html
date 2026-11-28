@@ -55,6 +55,19 @@
   header img { width: 180px; height: auto; }
   /* As the app's menu: the final d's swash hangs right, so the name moves left to look centred. */
   h1 { font: 700 clamp(64px, 7.5vw, 108px)/1 "Tangerine", var(--display); margin: 8px 0 4px; translate: -0.2em; }
+  /* A rule with a diamond under the name, as on the app's menu. */
+  h1::after {
+    content: "";
+    display: block;
+    width: 220px;
+    height: 7px;
+    margin: 10px auto 16px;
+    translate: 0.2em; /* undoes the name's shift */
+    background:
+      linear-gradient(var(--accent), var(--accent)) center / 7px 7px no-repeat,
+      linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+    clip-path: polygon(0 3px, calc(50% - 3.5px) 3px, 50% 0, calc(50% + 3.5px) 3px, 100% 3px, 100% 4px, calc(50% + 3.5px) 4px, 50% 100%, calc(50% - 3.5px) 4px, 0 4px);
+  }
   h2 { font: 400 1.8rem/1.2 var(--display); margin: 48px 0 12px; text-align: center; }
   .tagline { font-style: italic; color: var(--muted); font-size: 1.2rem; margin: 0; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 28px 0 8px; }
@@ -86,6 +99,8 @@
   footer a { margin: 0 8px; }
   @media (max-width: 640px) {
     main { margin: 0; padding: 28px 16px 40px; border-radius: 0; }
+    h1 { font-size: min(64px, 17vw); }
+    h1::after { margin: 6px auto 10px; }
     .shots .phone { display: none; }
     .shots .desktop { flex-basis: 100%; }
   }
